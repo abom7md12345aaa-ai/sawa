@@ -1,0 +1,6 @@
+{
+  "name": "فضاء سوا",
+  "description": "فضاء سوا (SAWA Space) — Bilingual Arabic/English B2C & B2B E-Commerce, Integrated Solutions, Maintenance Tracker, Al-Mizan Software, Staff Admin, and Gemini AI Shopping Platform for SAWA Computers & Telecom.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

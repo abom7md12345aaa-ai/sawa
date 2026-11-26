@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Bilingual (Arabic/English) catalog product item in SAWA Space with retail and B2B wholesale pricing.",
+      "type": "object",
+      "properties": {
+        "createdBy": { "type": "string", "description": "UID of user/staff who seeded or created the product." },
+        "sku": { "type": "string", "description": "Unique product SKU code." },
+        "nameAr": { "type": "string", "description": "Product display name in Arabic." },
+        "nameEn": { "type": "string", "description": "Product display name in English." },
+        "descriptionAr": { "type": "string", "description": "Detailed product description in Arabic." },
+        "descriptionEn": { "type": "string", "description": "Detailed product description in English." },
+        "brand": { "type": "string", "description": "Manufacturer or brand name." },
+        "category": {
+          "type": "string",
+          "enum": ["computers", "mobiles", "printers", "pos", "monitors", "solar", "cctv", "networking"],
+          "description": "One of the 8 core SAWA Space store department IDs."
+        },
+        "subcategoryAr": { "type": "string", "description": "Subcategory label in Arabic." },
+        "subcategoryEn": { "type": "string", "description": "Subcategory label in English." },
+        "price": { "type": "number", "description": "Current retail selling price in USD." },
+        "originalPrice": { "type": "number", "description": "Original retail price before discount." },
+        "wholesalePrice": { "type": "number", "description": "B2B merchant wholesale tier price in USD." },
+        "stockQuantity": { "type": "integer", "description": "Available units in stock." },
+        "stockStatus": { "type": "boolean", "description": "Whether the product is available in stock for purchase." },
+        "warrantyMonths": { "type": "integer", "description": "Warranty duration in months." },
+        "rating": { "type": "number", "description": "Average rating from 0 to 5." },
+        "reviewCount": { "type": "integer", "description": "Number of customer reviews." },
+        "imageKey": { "type": "string", "description": "Studio visual asset key." },
+        "imageUrl": { "type": "string", "description": "Product image URL (empty string if using local asset key)." },
+        "specsAr": { "type": "object", "description": "Technical specifications map in Arabic." },
+        "specsEn": { "type": "object", "description": "Technical specifications map in English." },
+        "tags": { "type": "array", "description": "Searchable bilingual keywords." },
+        "offerActive": { "type": "boolean", "description": "Whether the product is featured in Offers & Deals." },
+        "featured": { "type": "boolean", "description": "Whether the product appears in the featured carousel." },
+        "active": { "type": "boolean", "description": "Whether the product is visible in the catalog." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["createdBy", "sku", "nameAr", "nameEn", "descriptionAr", "descriptionEn", "brand", "category", "subcategoryAr", "subcategoryEn", "price", "originalPrice", "wholesalePrice", "stockQuantity", "stockStatus", "warrantyMonths", "rating", "reviewCount", "imageKey", "imageUrl", "tags", "offerActive", "featured", "active", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer or merchant profile with saved shipping details.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "defaultAddress": { "type": "string" },
+        "defaultCity": { "type": "string" },
+        "defaultPostalCode": { "type": "string" },
+        "defaultPhone": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Shopping cart item scoped to the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productNameAr": { "type": "string" },
+        "productNameEn": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productNameAr", "productNameEn", "brand", "category", "imageKey", "unitPrice", "wholesalePrice", "quantity", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved wishlist item scoped to the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productNameAr": { "type": "string" },
+        "productNameEn": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "unitPrice": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productNameAr", "productNameEn", "brand", "category", "imageKey", "unitPrice", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Confirmed customer or B2B order with tracking code.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "trackingCode": { "type": "string" },
+        "status": { "type": "string", "enum": ["CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"] },
+        "itemsSummary": { "type": "array" },
+        "itemCount": { "type": "integer" },
+        "subtotal": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "shippingName": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "shippingCity": { "type": "string" },
+        "shippingPostalCode": { "type": "string" },
+        "shippingPhone": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "b2bOrder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "orderNumber", "trackingCode", "status", "itemsSummary", "itemCount", "subtotal", "shippingCost", "taxAmount", "totalAmount", "shippingName", "shippingAddress", "shippingCity", "shippingPostalCode", "shippingPhone", "paymentMethod", "b2bOrder", "createdAt", "updatedAt"]
+    },
+    "MaintenanceTicket": {
+      "title": "MaintenanceTicket",
+      "description": "Device maintenance and repair tracking ticket.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "ticketNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "deviceType": { "type": "string" },
+        "serialNumber": { "type": "string" },
+        "issue": { "type": "string" },
+        "stage": { "type": "string", "enum": ["RECEIVED", "INSPECTING", "WAITING_PARTS", "REPAIRED", "READY"] },
+        "technicianName": { "type": "string" },
+        "technicianNotes": { "type": "string" },
+        "estimatedCost": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "ticketNumber", "customerName", "phone", "deviceType", "serialNumber", "issue", "stage", "technicianName", "technicianNotes", "estimatedCost", "createdAt", "updatedAt"]
+    },
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Corporate integrated solution, B2B bulk order, or Al-Mizan demo/quote request.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "referenceCode": { "type": "string" },
+        "companyName": { "type": "string" },
+        "contactName": { "type": "string" },
+        "phone": { "type": "string" },
+        "serviceType": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "QUOTED", "APPROVED", "REJECTED"] },
+        "quotedAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "referenceCode", "companyName", "contactName", "phone", "serviceType", "details", "status", "quotedAmount", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Active bilingual SAWA Space catalog across all 8 departments."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and shipping details isolated per user."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Private shopping cart items scoped to owner."
+    },
+    "/users/{userId}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Private wishlist entries scoped to owner."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private order history and tracking scoped to owner."
+    },
+    "/users/{userId}/maintenance_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/MaintenanceTicket" },
+      "description": "User's submitted repair & maintenance tickets."
+    },
+    "/users/{userId}/quote_requests/{quoteId}": {
+      "schema": { "$ref": "#/entities/QuoteRequest" },
+      "description": "User's submitted RFQ, B2B bulk quote, and Al-Mizan demo requests."
+    }
+  }
+}

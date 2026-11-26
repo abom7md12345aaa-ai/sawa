@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Shopping bag handle -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M42,40 C42,31.5 47.4,26 54,26 C60.6,26 66,31.5 66,40"
+        android:strokeWidth="4.8"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Shopping bag body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,40 H74 C76.8,40 79,42.2 79,45 V75 C79,78.9 75.9,82 72,82 H36 C32.1,82 29,78.9 29,75 V45 C29,42.2 31.2,40 34,40 Z" />
+    <!-- Pulse accent dot -->
+    <path
+        android:fillColor="#56B828"
+        android:pathData="M75,30 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+    <!-- Heartbeat pulse line inside bag -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M36,61 H46 L50.5,50 L56.5,71 L61.5,57 L71,61"
+        android:strokeWidth="4.2"
+        android:strokeColor="#1456B8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

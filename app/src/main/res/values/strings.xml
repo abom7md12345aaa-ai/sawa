@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">فضاء سوا</string>
+    <string name="app_name_en">SAWA Space</string>
+    <string name="tagline_ar">شركة سوا للكمبيوتر والاتصالات — المتجر والحلول المتكاملة</string>
+    <string name="tagline_en">SAWA Computers &amp; Telecom — Tech Store &amp; B2B Solutions</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+</resources>
